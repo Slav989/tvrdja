@@ -1,0 +1,299 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+import { sanityClient } from '../utils/sanity';
+
+// Importi slika
+import img22 from '../assets/22.webp';
+import img99 from '../assets/99.webp';
+import img2 from '../assets/2.webp';
+import logoMinistarstvo from '../assets/Ministarstvo-kulture-logo-koronavirus.hr_.jpg';
+import logoHdp from '../assets/hrrvatsko-drustvo-pisaca.png';
+import logoZagreb from '../assets/grad zagreb.png';
+
+// SEO Postavke
+const siteUrl = Astro.site ? Astro.site.href : 'https://tvrdja.com';
+const pageTitle = "About — Tvrđa";
+const pageDescription = "Journal Tvrđa was founded in 2000 as an interdisciplinary platform for theorizing contemporaneity in philosophy, sociology, art theory, and visual studies.";
+const pageOgImage = new URL('/tvrdja-OG.jpg', siteUrl).href;
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+
+// Autori koje dohvaćamo
+const requestedAuthors = [
+  "Žarko Paić",
+  "Tonči Valentić",
+  "Krešimir Purgar",
+  "Ljiljana Filipović",
+  "Dalibor Martinis",
+  "Zoran Roško"
+];
+
+let authorsList: any[] = [];
+try {
+  const sanityAuthors = await sanityClient.fetch(`
+    *[_type == "author"]{
+      name,
+      "image": image.asset->url
+    }
+  `);
+
+  authorsList = requestedAuthors.map(name => {
+    const found = sanityAuthors.find((a: any) => 
+      a.name && a.name.toLowerCase().trim() === name.toLowerCase().trim()
+    );
+    return {
+      name,
+      image: found?.image || ''
+    };
+  });
+} catch (e) {
+  console.error("Error fetching authors from Sanity on About page:", e);
+  authorsList = requestedAuthors.map(name => ({ name, image: '' }));
+}
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <Analytics />
+    
+    <!-- PRIMARY SEO -->
+    <title>{pageTitle}</title>
+    <meta name="title" content={pageTitle} />
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- OPEN GRAPH / FACEBOOK -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={pageOgImage} />
+
+    <!-- TWITTER -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta property="twitter:title" content={pageTitle} />
+    <meta property="twitter:description" content={pageDescription} />
+    <meta property="twitter:image" content={pageOgImage} />
+  </head>
+  <body class="bg-[#F6F6F6] text-[#1A1616] antialiased min-h-screen flex flex-col selection:bg-[#CC3366] selection:text-white">
+    
+    <Navbar />
+
+    <main class="flex-1 w-full overflow-hidden pb-20 md:pb-32">
+      
+      <!-- H1 NASLOV ABOUT -->
+      <section class="w-full pt-10 md:pt-16 pb-8 px-4 md:px-8 text-center">
+        <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl tracking-tight uppercase text-[#1A1616]">
+          About
+        </h1>
+      </section>
+
+      <!-- GLAVNA SLIKA 22.WEBP I CAPTION -->
+      <section class="w-full px-4 md:px-8 mb-16 md:mb-24">
+        <div class="max-w-3xl mx-auto flex flex-col items-center">
+          <div class="w-full aspect-[16/10] bg-[#1A1616]/10 overflow-hidden relative border border-[#1A1616]/10">
+            <img 
+              src={img22.src} 
+              alt="Viktor Popović – Bez Imena" 
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <p class="text-xs md:text-sm text-[#1A1616]/70 mt-3 text-left w-full font-switzer italic">
+            Viktor Popović – Bez Imena
+          </p>
+        </div>
+      </section>
+
+      <!-- DVA STUPCA TEKSTA -->
+      <section class="w-full px-4 md:px-8 mb-16 md:mb-24">
+        <div class="max-w-4xl mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 font-switzer text-sm md:text-base text-[#1A1616]/90 leading-relaxed text-left">
+            <div>
+              <p>
+                Journal Tvrđa – was founded in 2000 as an interdisciplinary platform for theorizing contemporaneity in various aspects of research from philosophy, sociology, political science, theory of contemporary art, media and visual studies to literature. In printed form in Croatian as a double issue once a year, many thematic units have been published so far.
+              </p>
+            </div>
+            <div>
+              <p>
+                Such as, among others, those on technoscience, technosphere and artificial intelligence, Heidegger and Deleuze, Agamben and biopolitics, posthumanism and transhumanism, identity and culture in the age of globalization. conceptual art, Gustav Mahler and the philosophy of music, Debord and the societies of spectacle, Whitehead and cosmology today, etc.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DVOSTUPČANI RASPORED -->
+      <section class="w-full px-4 md:px-8 mb-20 md:mb-28">
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
+          
+          <div class="flex flex-col gap-6">
+            <p class="font-switzer text-sm md:text-base text-[#1A1616]/90 leading-relaxed text-left">
+              One of the special features of the journal Tvrđa is reflected in the promotion of contemporary artists and their projects in all forms of expression from performance to installations and conceptual art.
+            </p>
+            <div class="flex flex-col">
+              <div class="w-full aspect-[4/3] bg-[#1A1616]/10 overflow-hidden border border-[#1A1616]/10">
+                <img 
+                  src={img2.src} 
+                  alt="Krešimir Rogina – Danas riječ govori više od tisuću slika, 2020." 
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <p class="text-xs md:text-sm text-[#1A1616]/70 mt-2 text-left font-switzer italic">
+                Krešimir Rogina ”Danas riječ govori više od tisuću slika, 2020.”
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-6">
+            <p class="font-switzer text-sm md:text-base text-[#1A1616]/90 leading-relaxed text-left">
+              Visibility and exploration of pictorial possibilities of intervention in the processes of shaping contemporary culture presupposes openness towards critical reflection on the conditions of image possibilities in the world of interactive communication.
+            </p>
+            <div class="w-full aspect-[3/4] bg-[#1A1616]/10 overflow-hidden border border-[#1A1616]/10">
+              <img 
+                src={img99.src} 
+                alt="Tvrđa Contemporary Art Project" 
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- WE INVITE YOU TO PARTICIPATE -->
+      <section class="w-full px-4 md:px-8 mb-20 md:mb-28 text-center">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight text-[#1A1616] mb-5 max-w-3xl mx-auto">
+          We invite you to participate in Tvrđa's digital development
+        </h2>
+        <p class="font-switzer text-sm md:text-base text-[#1A1616]/80 max-w-2xl mx-auto leading-relaxed">
+          Journal Tvrđa – Theory, Culture, and Visual Arts, will strive to publish new contributions by the authors on all current topics and we invite you to participate interactively in its further development.
+        </p>
+      </section>
+
+      <!-- OUR MAIN CONTRIBUTORS -->
+      <section class="w-full px-4 md:px-8 mb-20 md:mb-28">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight text-[#1A1616] mb-10 md:mb-14 text-center">
+          Our Main Contributors
+        </h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto">
+          {authorsList.map((author) => (
+            <div class="relative w-full aspect-square bg-[#1A1616]/10 overflow-hidden group border border-[#1A1616]/10 shadow-sm flex items-center justify-center">
+              {author.image ? (
+                <img 
+                  src={author.image} 
+                  alt={`Portret autora - ${author.name}`} 
+                  class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-in-out"
+                />
+              ) : (
+                <div class="absolute inset-0 bg-[#1A1616]/10 flex items-center justify-center text-[#1A1616]/40 font-display font-bold text-xl uppercase">
+                  {author.name.charAt(0)}
+                </div>
+              )}
+              
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex items-end justify-center p-2.5 sm:p-4">
+                <span class="font-display font-bold text-sm sm:text-lg md:text-xl text-white text-center drop-shadow-md">
+                  {author.name}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- EDITOR IN CHIEF -->
+      <section class="w-full px-4 md:px-8 mb-16 md:mb-24 text-center">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight text-[#1A1616] mb-3">
+          Editor In Chief
+        </h2>
+        <p class="font-switzer text-base md:text-lg text-[#1A1616]/80">
+          Žarko Paić
+        </p>
+      </section>
+
+      <!-- EDITORIAL BOARD -->
+      <section class="w-full px-4 md:px-8 mb-20 md:mb-28 text-center">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight text-[#1A1616] mb-4">
+          Editorial Board
+        </h2>
+        <p class="font-switzer text-sm md:text-base text-[#1A1616]/80 max-w-2xl mx-auto leading-relaxed">
+          Ljiljana Filipović, Mario Kopić, Leonida Kovač, Iztok Osojnik, Zoran Roško, Tonči Valentić
+        </p>
+      </section>
+
+      <!-- PUBLISHERS -->
+      <section class="w-full px-4 md:px-8 text-center">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight text-[#1A1616] mb-10 md:mb-14">
+          Publishers
+        </h2>
+
+        <div class="flex flex-wrap items-center justify-center gap-10 md:gap-20 max-w-4xl mx-auto">
+          <img 
+            src={logoHdp.src} 
+            alt="Logo Hrvatskog društva pisaca" 
+            class="h-16 md:h-24 w-auto object-contain" 
+          />
+          <img 
+            src={logoZagreb.src} 
+            alt="Grb i logo Grada Zagreba" 
+            class="h-16 md:h-24 w-auto object-contain" 
+          />
+          <img 
+            src={logoMinistarstvo.src} 
+            alt="Logo Ministarstva kulture i medija Republike Hrvatske" 
+            class="h-16 md:h-24 w-auto object-contain" 
+          />
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+
+    <style>
+      @font-face {
+        font-family: 'Switzer';
+        src: url('/fonts/Switzer-Medium.woff2') format('woff2');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      .font-switzer {
+        font-family: 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 500;
+      }
+    </style>
+
+    <script>
+      import Lenis from 'lenis';
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('loaded');
+        });
+      } else {
+        document.body.classList.add('loaded');
+      }
+
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        touchMultiplier: 2,
+      });
+
+      function raf(time: number) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    </script>
+
+  </body>
+</html>

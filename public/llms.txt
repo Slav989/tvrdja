@@ -1,0 +1,29 @@
+# Tvrđa — Journal for Theory, Culture and Visual Arts
+
+> Tvrđa is an international interdisciplinary journal founded in 2000, dedicated to theorizing contemporaneity in philosophy, political theory, visual studies, aesthetics, and contemporary art theory.
+
+## Overview
+Journal Tvrđa serves as an academic and critical platform featuring essays, research papers, interviews, and literary prose by leading international and domestic theoreticians. It is published in print form as a double issue annually and maintained digitally at https://tvrdja.com.
+
+- **Editor-in-Chief:** Žarko Paić
+- **Editorial Board:** Ljiljana Filipović, Mario Kopić, Leonida Kovač, Iztok Osojnik, Zoran Roško, Tonči Valentić
+- **Publishers:** Hrvatsko društvo pisaca (HDP), Grad Zagreb, Ministarstvo kulture i medija RH
+
+## Main Sections
+
+- [About Tvrđa](https://tvrdja.com/about): Journal background, editorial team, history, and institutional partners.
+- [Political Theory](https://tvrdja.com/political-theory): Theoretical studies on biopolitics, technoscience, neoliberalism, and political philosophy.
+- [Visual Arts](https://tvrdja.com/visual-arts): Articles on aesthetics, media theory, image studies, and contemporary art.
+- [Interviews](https://tvrdja.com/interviews): In-depth conversations with international theorists, philosophers, and contemporary artists.
+- [Novel](https://tvrdja.com/novel): Literary prose, experimental fiction, and novel excerpts.
+- [Books & Monographs](https://tvrdja.com/books): Monographs and handbooks published in collaboration with international academic publishers (Springer, Routledge, Palgrave Macmillan, Cambridge Scholars Publishing).
+- [Journal Archive](https://tvrdja.com/journal): PDF archive of print editions (2011–2021) available for direct download.
+- [Articles Archive](https://tvrdja.com/articles): Complete collection of all online entries and theoretical papers.
+
+## Key Theoretical Themes
+- Technosphere, Artificial Intelligence & Cybernetics
+- Posthumanism & Transhumanism
+- Biopolitics & Neoliberalism
+- Image Theory, Iconology & Visual Semiotics
+- Contemporary Art Aesthetics & Conceptualism
+- Continental Philosophy & Cultural Theory

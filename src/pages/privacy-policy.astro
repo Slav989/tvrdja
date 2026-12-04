@@ -1,0 +1,334 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+
+// SEO Postavke
+const siteUrl = Astro.site ? Astro.site.href : 'https://tvrdja.com';
+const pageTitle = "Privacy Policy & Terms — Tvrđa";
+const pageDescription = "Privacy policy, terms of use, and legal conditions for Tvrđa — Journal for Theory, Culture and Visual Arts.";
+const pageOgImage = new URL('/tvrdja-OG.jpg', siteUrl).href;
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <Analytics />
+    
+    <!-- PRIMARY SEO -->
+    <title>{pageTitle}</title>
+    <meta name="title" content={pageTitle} />
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- OPEN GRAPH / FACEBOOK -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={pageOgImage} />
+
+    <!-- TWITTER -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta property="twitter:title" content={pageTitle} />
+    <meta property="twitter:description" content={pageDescription} />
+    <meta property="twitter:image" content={pageOgImage} />
+  </head>
+  <body class="bg-[#F6F6F6] text-[#1A1616] antialiased min-h-screen flex flex-col selection:bg-[#CC3366] selection:text-white">
+    
+    <Navbar />
+
+    <main class="flex-1 w-full">
+      
+      <!-- HEADER ZAGLAVLJE -->
+      <header class="pt-12 md:pt-20 pb-10 text-center reveal-unblur reveal-delay-1" style="width: 90% !important; max-width: 1280px !important; margin-left: auto !important; margin-right: auto !important;">
+        <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight uppercase text-[#1A1616] mb-5">
+          Privacy Policy
+        </h1>
+        <p class="font-sans font-medium text-sm md:text-base text-[#1A1616] leading-relaxed" style="max-width: 700px !important; margin-left: auto !important; margin-right: auto !important;">
+          Privacy policy, terms of use, and legal conditions for Tvrđa — Journal for Theory, Culture and Visual Arts.
+        </p>
+      </header>
+
+      <!-- LINIJA 100% ŠIRINE EKRANA -->
+      <div class="w-full border-t border-[#1A1616]/20 reveal-unblur reveal-delay-2"></div>
+
+      <!-- TEKST SEKCIJA S PROŠIRENIM KONTEJNEROM (MAX 1280PX) -->
+      <section class="pt-12 pb-20 md:pb-32 reveal-unblur reveal-delay-2" style="width: 90% !important; max-width: 1280px !important; margin-left: auto !important; margin-right: auto !important;">
+        <div class="font-sans font-medium text-sm md:text-base leading-relaxed text-[#1A1616]">
+          
+          <!-- 1 -->
+          <div style="margin-bottom: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              1. Data controller and data protection officer
+            </h2>
+            <p class="font-sans font-medium leading-relaxed">
+              Tvrđa respects your privacy and undertakes to protect it during and after your visit to this website, the mobile site connected to it and any page that can be accessed through this site (hereinafter referred to as the "Site", collectively "Sites"). In this sense, Tvrđa acts as a data controller ("Data Controller"). This privacy policy ("Privacy Policy") provides insight into our practices regarding the collection of information through the Site and our use of information. This Privacy Policy applies solely to information collected through the Sites and does not apply to information collected through any other source, including without limitation other third party websites and social media. If you do not agree to any term in this Privacy Policy, please do not use the Site(s) or provide us with any personal information.
+            </p>
+          </div>
+
+          <!-- 2 -->
+          <div style="margin-bottom: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              2. Types of data processed
+            </h2>
+            <p class="font-sans font-medium leading-relaxed" style="margin-bottom: 20px !important;">
+              Through the Site, we collect and store certain personal data about you (e.g. information that can directly or indirectly identify you, in particular by means of identifiers such as name, personal identification number, location data, online identifier or one or more factors specific to physical, physiological, genetic, mental, economic, cultural or social identity ("Personal Data")). In certain cases, we may ask you to provide us with Personal Information, for example when you use the contact form or ask questions, request information, or use other features or functions of our Site.
+            </p>
+            <p class="font-sans font-medium leading-relaxed" style="margin-bottom: 20px !important;">
+              This website will not collect personal data during your visits to our pages if you do not voluntarily provide them to us, except for certain items of Personal Data collected through information systems and programs used for the operation of the website, the transmission of which is inherent in the use of Internet communication protocols (e.g. IP addresses) and will not require more information than is necessary to participate in activities on our Sites. If you do not wish to provide us with Personal Information (other than Personal Information related to the use of Internet communication protocols that is typically collected when you visit the Website), you may still access our Sites, but you will not be able to participate in certain features, activate or use a service, or get information.
+            </p>
+            <p class="font-sans font-medium leading-relaxed">
+              Moreover, when you connect to the Site, there is certain Personal Data (e.g., IP address) along with technical, non-personal data that itself cannot identify any individual ("Non-Personal Data", e.g. Internet browser type) that may be collected and stored using "cookies" and other tracking technologies. This information helps us to update the Site so that it remains interesting to our visitors and contains content tailored to the interests of visitors. If you disable cookies, we may not be able to optimize your visit to the Site, and some features on the Site may not be available.
+            </p>
+          </div>
+
+          <!-- 3 -->
+          <div style="margin-bottom: 36px !important; margin-top: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              3. Purposes and legal basis of processing
+            </h2>
+            <p class="font-sans font-medium leading-relaxed" style="margin-bottom: 20px !important;">
+              When you provide your Personal Information on the Site, we will limit the use of the Personal Information to the purpose for which it was collected in accordance with the terms of this privacy policy. The use of your Personal Data includes:
+            </p>
+            <ul class="list-disc pl-6 font-sans font-medium" style="display: flex !important; flex-direction: column !important; gap: 12px !important;">
+              <li>Taking steps at your request prior to entering into a communication (e.g. responding to your questions and comments, fulfilling your requests);</li>
+              <li>Performing services to which you are a party (e.g. providing you with access to digital PDF archives and journal content);</li>
+              <li>Investigating suspected fraud, harassment, physical threats or other violations of any law, rule or regulation, Site rules or third party rights;</li>
+              <li>Compliance with legal obligations to which this website is subject;</li>
+              <li>For the purposes of or in connection with legal proceedings, the establishment, defense or exercise of legal rights.</li>
+            </ul>
+          </div>
+
+          <!-- 4 -->
+          <div style="margin-bottom: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              4. Recipients
+            </h2>
+            <p class="font-sans font-medium leading-relaxed">
+              Your personal data may be disclosed, in close connection with the above-mentioned purposes, only to entities required to send e-mail, analyze data and provide technical support, which usually process Personal Data on behalf of Tvrđa as processors; to persons authorized by Tvrđa to process Personal Data, subject to confidentiality obligations; and to law enforcement agencies and public authorities when required by applicable law.
+            </p>
+          </div>
+
+          <!-- 5 -->
+          <div style="margin-bottom: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              5. Transfer of Personal Data to third countries
+            </h2>
+            <p class="font-sans font-medium leading-relaxed">
+              This website reserves the right to transfer personal data to third parties, respecting the principle of an appropriate level of legal protection for the rights and freedoms of users. Transfer of personal data is carried out only if necessary for the performance of contractual obligations or if legally required.
+            </p>
+          </div>
+
+          <!-- 6 -->
+          <div style="margin-bottom: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              6. Retention
+            </h2>
+            <p class="font-sans font-medium leading-relaxed">
+              This website will only process your Personal Data for the time necessary to achieve the purposes described. In addition, the website will retain your Personal Data for as long as necessary or permitted in accordance with applicable data protection law.
+            </p>
+          </div>
+
+          <!-- 7 -->
+          <div style="margin-bottom: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              7. Your rights
+            </h2>
+            <p class="font-sans font-medium leading-relaxed">
+              In accordance with applicable law, you have the right to request access to, correction or deletion of Personal Data, or restriction of processing, and to file a complaint with the competent supervisory authority.
+            </p>
+          </div>
+
+          <!-- 8 -->
+          <div style="margin-bottom: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              8. Links to other sites
+            </h2>
+            <p class="font-sans font-medium leading-relaxed">
+              The site may contain links to other websites that are not owned, operated or maintained by Tvrđa. When you leave the site, you should read the terms and conditions and privacy policies of each website you visit. We do not control, recommend or endorse these third-party websites.
+            </p>
+          </div>
+
+          <!-- 9 -->
+          <div style="margin-bottom: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              9. Protection of children's privacy
+            </h2>
+            <p class="font-sans font-medium leading-relaxed">
+              This website takes the protection of children's privacy seriously. We do not knowingly collect Personal Information from any person under the age of sixteen (16) without parental/guardian consent.
+            </p>
+          </div>
+
+          <!-- 10 -->
+          <div style="margin-bottom: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              10. Security practices
+            </h2>
+            <p class="font-sans font-medium leading-relaxed">
+              We have put in place appropriate physical, electronic and managerial procedures to protect the information we collect. However, due to the open nature of the Internet, we cannot guarantee that communications will be completely secure from unauthorized access by third parties.
+            </p>
+          </div>
+
+          <!-- 11 -->
+          <div style="margin-bottom: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              11. Governing Law / Jurisdiction
+            </h2>
+            <p class="font-sans font-medium leading-relaxed">
+              For all issues related to the Site and/or these Privacy Rules, the law of the Republic of Croatia is applicable. Exclusive jurisdiction shall be in the appropriate courts located in the Republic of Croatia.
+            </p>
+          </div>
+
+          <!-- 12 -->
+          <div style="margin-bottom: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              12. Contact information
+            </h2>
+            <p class="font-sans font-medium leading-relaxed">
+              If you have any questions or comments regarding the Sites or this Privacy Policy, you can contact us at: <a href="mailto:zarkopaic@gmail.com" class="underline font-bold hover:text-[#CC3366] transition-colors">zarkopaic@gmail.com</a>
+            </p>
+          </div>
+
+          <!-- TERMS OF USE -->
+          <div class="border-t border-[#1A1616]/20" style="padding-top: 36px !important; margin-top: 36px !important; margin-bottom: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              Terms of use & Copyright
+            </h2>
+            <p class="font-sans font-medium leading-relaxed">
+              All content published on this website (articles, essays, visual materials, and PDF editions) is subject to copyright protection. Unauthorized use or distribution of any part of the website and content without prior permission is considered a copyright violation and is subject to legal action.
+            </p>
+          </div>
+
+          <!-- COOKIES POLICY -->
+          <div class="border-t border-[#1A1616]/20" style="padding-top: 36px !important; margin-top: 36px !important;">
+            <h2 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 16px !important;">
+              Cookies Policy
+            </h2>
+            
+            <p class="font-sans font-medium leading-relaxed" style="margin-bottom: 28px !important;">
+              In order for the website to work properly and to be able to improve it in order to improve your browsing experience, it is necessary to save a minimum amount of information (cookies) on your computer. More than 90% of websites use cookies, and according to the rules of the European Union, they are obliged to ask for the user's consent. By using this website, you agree to the use of cookies, by blocking which you can still browse the site, but some of its features will not be functional.
+            </p>
+
+            <div>
+              <div style="margin-bottom: 28px !important; margin-top: 28px !important;">
+                <h3 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 14px !important;">
+                  What is a cookie?
+                </h3>
+                <p class="font-sans font-medium leading-relaxed">
+                  A cookie is information saved on your personal computer at the time of browsing the website you visited. Cookies enable easier use since they save your settings for the website (language or address) and reactivate them when you restart the website. In this way, the information is adapted to your needs and usual ways of use. From simple information about settings, cookies can also save a large amount of personal information (name, e-mail address) for which you must give full access. If you have not enabled them, cookies cannot access the files on your computer. The activities of saving and sending cookies are not visible to you, however, in the settings of the selected Internet browser, you can select the option of approving/rejecting requests to save cookies, deleting saved cookies and other activities related to the use of cookies.
+                </p>
+              </div>
+
+              <div style="margin-bottom: 28px !important; margin-top: 28px !important;">
+                <h3 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 14px !important;">
+                  How to disable cookies?
+                </h3>
+                <p class="font-sans font-medium leading-relaxed">
+                  By turning off cookies, you do not allow them to be stored on your computer. Cookie settings can be configured and changed in the selected internet browser. To view the settings, select the browser you are using. If you disable cookies, you will not be able to use certain functionalities of the website.
+                </p>
+              </div>
+
+              <div style="margin-bottom: 28px !important; margin-top: 28px !important;">
+                <h3 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 14px !important;">
+                  What are temporary cookies?
+                </h3>
+                <p class="font-sans font-medium leading-relaxed">
+                  Temporary cookies, or session cookies, are removed from your personal computer at the moment of closing the Internet browser in which you viewed the Internet page. With the help of these cookies, the pages store temporary data.
+                </p>
+              </div>
+
+              <div style="margin-bottom: 28px !important; margin-top: 28px !important;">
+                <h3 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 14px !important;">
+                  What are permanent cookies?
+                </h3>
+                <p class="font-sans font-medium leading-relaxed">
+                  Permanent, or saved, cookies remain on your personal computer even after closing the Internet browser. With the help of these cookies, websites store data to facilitate your use. For example, websites that require the entry of a username and password will "remember" your entry, which will appear on each new visit. Persistent cookies will remain recorded on your computer for days, months or years.
+                </p>
+              </div>
+
+              <div style="margin-bottom: 28px !important; margin-top: 28px !important;">
+                <h3 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 14px !important;">
+                  What are first-party cookies?
+                </h3>
+                <p class="font-sans font-medium leading-relaxed">
+                  First-party cookies come from the website you are browsing, and they can be temporary or permanent. In this way, websites store data that will make it easier for you to use each time you visit that website.
+                </p>
+              </div>
+
+              <div style="margin-bottom: 28px !important; margin-top: 28px !important;">
+                <h3 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 14px !important;">
+                  What are third-party cookies?
+                </h3>
+                <p class="font-sans font-medium leading-relaxed">
+                  Third-party cookies come to your computer from other websites that are located on the website you are viewing. These are, for example, pop-up ads, and cookies have the role of tracking websites for advertising purposes.
+                </p>
+              </div>
+
+              <div style="margin-bottom: 28px !important; margin-top: 28px !important;">
+                <h3 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 14px !important;">
+                  Does this website use cookies?
+                </h3>
+                <p class="font-sans font-medium leading-relaxed">
+                  Yes, this website uses cookies to provide you with a simpler and better user experience.
+                </p>
+              </div>
+
+              <div style="margin-bottom: 28px !important; margin-top: 28px !important;">
+                <h3 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 14px !important;">
+                  What cookies does this website use?
+                </h3>
+                <p class="font-sans font-medium leading-relaxed">
+                  Temporary cookies (Session cookies) – these are cookies that will be automatically deleted when you close the Internet browser you are using. Persistent cookies - these are cookies that will remain "recorded" in your internet browser until they expire or you manually delete them yourself. The information collected is anonymous and does not include your private information.
+                </p>
+              </div>
+
+              <div style="margin-bottom: 28px !important; margin-top: 28px !important;">
+                <h3 class="font-display font-bold text-base md:text-lg text-[#1A1616] uppercase tracking-tight" style="margin-bottom: 14px !important;">
+                  Are there third-party cookies on the website?
+                </h3>
+                <p class="font-sans font-medium leading-relaxed">
+                  There are several external services that store limited cookies for you, and these are not set by this website. Limited cookies are used for the smooth use of features that provide users with easy access to content. This page allows you to measure attendance.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+
+    <script>
+      import Lenis from 'lenis';
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('loaded');
+        });
+      } else {
+        document.body.classList.add('loaded');
+      }
+
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        touchMultiplier: 2,
+      });
+
+      function raf(time: number) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    </script>
+
+  </body>
+</html>

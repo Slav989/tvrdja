@@ -1,0 +1,212 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+import { sanityClient } from '../utils/sanity';
+
+// Importi slika tiskanih izdanja za fallback
+import img2021 from '../assets/Tvrdja-2021.webp';
+import img2020 from '../assets/Tvrdja-2020.webp';
+import img2019 from '../assets/Tvrdja-2019.webp';
+import img2018 from '../assets/Tvrdja-2018.webp';
+import img2017 from '../assets/Tvrdja-2017.webp';
+import img2016 from '../assets/Tvrdja-2016.webp';
+import img2015 from '../assets/Tvrdja-2015.webp';
+import img2014 from '../assets/tvrdja-2014.webp';
+import img2013 from '../assets/Tvrdja-2013.webp';
+import img2012 from '../assets/Tvrdja-2012.webp';
+import img2011 from '../assets/Tvrdja-2011.webp';
+
+// SEO Postavke
+const siteUrl = Astro.site ? Astro.site.href : 'https://tvrdja.com';
+const pageTitle = "Journal Archive — Tvrđa";
+const pageDescription = "Print editions and digital PDF archives of Tvrđa journal available for direct download.";
+const pageOgImage = new URL('/tvrdja-OG.jpg', siteUrl).href;
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+
+// Fallback izdanja
+const fallbackJournals = [
+  { title: "Tvrđa 2021", image: img2021.src, pdf: "/pdf/tvrdja-2021.pdf" },
+  { title: "Tvrđa 2020", image: img2020.src, pdf: "/pdf/tvrdja-2020.pdf" },
+  { title: "Tvrđa 2019", image: img2019.src, pdf: "/pdf/tvrdja-2019.pdf" },
+  { title: "Tvrđa 2018", image: img2018.src, pdf: "/pdf/tvrdja-2018.pdf" },
+  { title: "Tvrđa 2017", image: img2017.src, pdf: "/pdf/tvrdja-2017.pdf" },
+  { title: "Tvrđa 2016", image: img2016.src, pdf: "/pdf/tvrdja-2016.pdf" },
+  { title: "Tvrđa 2015", image: img2015.src, pdf: "/pdf/tvrdja-2015.pdf" },
+  { title: "Tvrđa 2014", image: img2014.src, pdf: "/pdf/tvrdja-2014.pdf" },
+  { title: "Tvrđa 2013", image: img2013.src, pdf: "/pdf/tvrdja-2013.pdf" },
+  { title: "Tvrđa 2012", image: img2012.src, pdf: "/pdf/tvrdja-2012.pdf" },
+  { title: "Tvrđa 2011", image: img2011.src, pdf: "/pdf/tvrdja-2011.pdf" },
+];
+
+let sanityJournals: any[] = [];
+try {
+  sanityJournals = await sanityClient.fetch(`
+    *[_type == "journal" && !(_id in path("drafts.**"))] {
+      title,
+      order,
+      publishedAt,
+      "image": coverImage.asset->url,
+      "pdf": pdfFile.asset->url
+    }
+  `);
+} catch (e) {
+  console.error("Sanity fetch error on journal page:", e);
+}
+
+const rawJournals = sanityJournals.length > 0 ? sanityJournals : fallbackJournals;
+
+// Automatsko inteligentno sortiranje
+const journals = [...rawJournals].sort((a, b) => {
+  if (a.order && b.order) return a.order - b.order;
+  if (a.order) return -1;
+  if (b.order) return 1;
+
+  const yearA = parseInt(a.title?.match(/\d{4}/)?.[0] || '0', 10);
+  const yearB = parseInt(b.title?.match(/\d{4}/)?.[0] || '0', 10);
+
+  if (yearA !== yearB) {
+    return yearB - yearA;
+  }
+
+  return 0;
+});
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <Analytics />
+    
+    <!-- PRIMARY SEO -->
+    <title>{pageTitle}</title>
+    <meta name="title" content={pageTitle} />
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- OPEN GRAPH / FACEBOOK -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={pageOgImage} />
+
+    <!-- TWITTER -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta property="twitter:title" content={pageTitle} />
+    <meta property="twitter:description" content={pageDescription} />
+    <meta property="twitter:image" content={pageOgImage} />
+  </head>
+  <body class="bg-[#F6F6F6] text-[#1A1616] antialiased min-h-screen flex flex-col selection:bg-[#CC3366] selection:text-white">
+    
+    <Navbar />
+
+    <main class="flex-1 w-full">
+      
+      <!-- HEADER ZAGLAVLJE -->
+      <header class="w-[85%] xl:w-full pt-12 md:pt-20 pb-10 px-4 md:px-8 max-w-[1280px] mx-auto text-center reveal-unblur reveal-delay-1">
+        <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight uppercase text-[#1A1616] mb-4">
+          Journal
+        </h1>
+        <p class="font-sans font-medium text-sm md:text-base text-[#1A1616] max-w-xl mx-auto leading-relaxed">
+          Print editions and digital PDF archives of Tvrđa journal.
+        </p>
+      </header>
+
+      <!-- LINIJA 100% ŠIRINE EKRANA -->
+      <div class="w-full border-t border-[#1A1616]/20 reveal-unblur reveal-delay-2"></div>
+
+      <!-- CATALOG GRID -->
+      <section class="w-[85%] xl:w-full px-4 md:px-8 max-w-[1280px] mx-auto pt-10 mb-20 md:mb-32 reveal-unblur reveal-delay-2">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-x-12 2xl:gap-x-16 gap-y-12 md:gap-y-16">
+          {journals.map((item) => {
+            const imageUrl = typeof item.image === 'string' ? item.image : item.image?.src;
+            return (
+              <article class="flex flex-col sm:flex-row gap-6 md:gap-8 items-center justify-center min-w-0 py-4 border-b border-[#1A1616]/10 xl:border-b-0">
+                
+                <!-- KORICE SLIKE -->
+                <div class="w-full sm:w-56 md:w-64 xl:w-56 2xl:w-64 shrink-0 aspect-[1/1.33] bg-[#1A1616]/10 border border-[#1A1616]/15 overflow-hidden shadow-sm min-w-0">
+                  {imageUrl ? (
+                    <img 
+                      src={imageUrl} 
+                      alt={item.title} 
+                      class="w-full h-full object-cover block"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class="w-full h-full flex items-center justify-center bg-[#1A1616]/5">
+                      <span class="text-xs font-sans text-[#1A1616]/40 uppercase">Bez slike</span>
+                    </div>
+                  )}
+                </div>
+
+                <!-- DESNO: NASLOV I DOWNLOAD BUTTON -->
+                <div class="min-w-0 flex flex-col justify-center items-start text-left self-center">
+                  <h2 class="font-display font-semibold text-2xl lg:text-3xl text-[#1A1616] tracking-tight leading-[0.95] mb-4">
+                    {item.title}
+                  </h2>
+                  
+                  {item.pdf && (
+                    <a 
+                      href={item.pdf} 
+                      download
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="bg-[#1A1616] text-white text-[11px] font-display font-bold uppercase tracking-wider rounded-none hover:bg-[#CC3366] transition-colors cursor-pointer"
+                      style="display: inline-flex !important; flex-direction: row !important; align-items: center !important; gap: 8px !important; white-space: nowrap !important; width: auto !important; padding: 10px 16px !important;"
+                    >
+                      <svg 
+                        class="w-3.5 h-3.5 stroke-current fill-none" 
+                        style="display: inline-block !important; shrink: 0 !important; margin: 0 !important;" 
+                        viewBox="0 0 24 24" 
+                        stroke-width="2"
+                      >
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                      </svg>
+                      <span style="display: inline-block !important; line-height: 1 !important; margin: 0 !important;">DOWNLOAD PDF</span>
+                    </a>
+                  )}
+                </div>
+
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+
+    <script>
+      import Lenis from 'lenis';
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('loaded');
+        });
+      } else {
+        document.body.classList.add('loaded');
+      }
+
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        touchMultiplier: 2,
+      });
+
+      function raf(time: number) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    </script>
+
+  </body>
+</html>

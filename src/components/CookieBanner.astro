@@ -1,0 +1,458 @@
+---
+// src/components/CookieBanner.astro
+---
+
+<div id="tvrdja-cookie-banner" class="tvrdja-cookie-container">
+  <div class="tvrdja-cookie-content">
+    <h3 class="tvrdja-cookie-title">We use cookies</h3>
+    <p class="tvrdja-cookie-text">
+      We use cookies on our site to enhance your user experience and analyze our traffic. See our <a href="/privacy-policy" target="_blank" class="tvrdja-cookie-link">Privacy Policy</a><span class="tvrdja-pink-dot">.</span>
+    </p>
+    <div class="tvrdja-cookie-buttons">
+      <button id="tvrdja-cookie-accept-all" class="tvrdja-btn-primary">Accept All</button>
+      <button id="tvrdja-cookie-necessary" class="tvrdja-btn-secondary">Necessary Only</button>
+      <button id="tvrdja-cookie-settings" class="tvrdja-btn-secondary">Settings</button>
+    </div>
+  </div>
+</div>
+
+<div id="tvrdja-cookie-modal" class="tvrdja-modal-overlay">
+  <div class="tvrdja-modal-box">
+    <div class="tvrdja-modal-header">
+      <h3>Cookie Settings</h3>
+      <button id="tvrdja-close-modal" class="tvrdja-modal-close">&times;</button>
+    </div>
+    <div class="tvrdja-modal-body">
+      <p class="tvrdja-modal-desc">Customize your cookie preferences. Essential cookies are required for the website to function properly.</p>
+      
+      <div class="tvrdja-switcher-row">
+        <div class="tvrdja-switcher-info">
+          <h4>Essential Cookies</h4>
+          <p>Required for basic website functionality. Cannot be disabled.</p>
+        </div>
+        <label class="tvrdja-switch checked-disabled">
+          <input type="checkbox" id="cookie-essential" checked disabled />
+          <span class="tvrdja-slider"></span>
+        </label>
+      </div>
+
+      <div class="tvrdja-switcher-row">
+        <div class="tvrdja-switcher-info">
+          <h4>Analytics & Performance</h4>
+          <p>Help us understand how visitors interact with our content anonymously.</p>
+        </div>
+        <label class="tvrdja-switch">
+          <input type="checkbox" id="cookie-analytics" />
+          <span class="tvrdja-slider"></span>
+        </label>
+      </div>
+
+      <div class="tvrdja-switcher-row">
+        <div class="tvrdja-switcher-info">
+          <h4>Marketing & Content</h4>
+          <p>Used to deliver relevant recommendations and journal highlights.</p>
+        </div>
+        <label class="tvrdja-switch">
+          <input type="checkbox" id="cookie-marketing" />
+          <span class="tvrdja-slider"></span>
+        </label>
+      </div>
+    </div>
+    <div class="tvrdja-modal-footer">
+      <button id="tvrdja-save-preferences" class="tvrdja-btn-primary full-width">Save Preferences</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ==========================================
+     TVRĐA COOKIE BANNER STYLE
+     ========================================== */
+  .tvrdja-cookie-container {
+    position: fixed !important;
+    bottom: 30px !important;
+    right: 30px !important;
+    left: auto !important;
+    width: calc(100% - 60px) !important;
+    max-width: 440px !important;
+    background: #1A1616 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 4px !important;
+    padding: 24px !important;
+    z-index: 999995 !important;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45) !important;
+    transform: translateY(180%) !important;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  .tvrdja-cookie-container.is-visible {
+    transform: translateY(0) !important;
+  }
+
+  .tvrdja-cookie-content {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+  }
+
+  .tvrdja-cookie-title {
+    font-family: 'Neue Haas Display', var(--font-display, sans-serif) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #F6F6F6 !important;
+    margin: 0 !important;
+    letter-spacing: -0.2px !important;
+  }
+
+  .tvrdja-cookie-text {
+    font-family: 'General Sans', var(--font-sans, sans-serif) !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    color: #F6F6F6 !important;
+    margin: 0 !important;
+  }
+
+  .tvrdja-cookie-link {
+    color: #CC3366 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+    transition: color 0.2s ease !important;
+  }
+  .tvrdja-cookie-link:hover {
+    color: #FFFFFF !important;
+  }
+
+  .tvrdja-pink-dot {
+    color: #CC3366 !important;
+    font-weight: 700 !important;
+  }
+
+  .tvrdja-cookie-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-top: 4px !important;
+  }
+
+  .tvrdja-btn-primary, .tvrdja-btn-secondary {
+    font-family: 'Neue Haas Display', var(--font-display, sans-serif) !important;
+    flex: 1 !important;
+    border-radius: 2px !important;
+    cursor: pointer !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    font-weight: 700 !important;
+    transition: all 0.25s ease !important;
+    padding: 10px 6px !important;
+    font-size: 10.5px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+
+  /* Primary Button (Tvrđa Pink Fill) */
+  .tvrdja-btn-primary {
+    background-color: #CC3366 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #CC3366 !important;
+  }
+
+  .tvrdja-btn-primary:hover {
+    background-color: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+    color: #1A1616 !important;
+  }
+
+  /* Secondary Button (White Outline) */
+  .tvrdja-btn-secondary {
+    background: transparent !important;
+    color: #F6F6F6 !important;
+    border: 1px solid rgba(246, 246, 246, 0.3) !important;
+  }
+
+  .tvrdja-btn-secondary:hover {
+    background-color: #CC3366 !important;
+    border-color: #CC3366 !important;
+    color: #FFFFFF !important;
+  }
+
+  .full-width {
+    width: 100% !important;
+  }
+
+  /* ==========================================
+     MODAL PREKIDAČI
+     ========================================== */
+  .tvrdja-modal-overlay {
+    position: fixed !important;
+    top: 0 !important; left: 0 !important;
+    width: 100% !important; height: 100vh !important;
+    background: rgba(26, 22, 22, 0.75) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    z-index: 999996 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease !important;
+  }
+
+  .tvrdja-modal-overlay.is-open {
+    opacity: 1 !important;
+    pointer-events: all !important;
+  }
+
+  .tvrdja-modal-box {
+    background: #1A1616 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    width: calc(100% - 40px) !important;
+    max-width: 480px !important;
+    border-radius: 4px !important;
+    padding: 30px !important;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5) !important;
+    transform: translateY(20px) !important;
+    transition: transform 0.3s ease !important;
+  }
+
+  .tvrdja-modal-overlay.is-open .tvrdja-modal-box { 
+    transform: translateY(0) !important; 
+  }
+
+  .tvrdja-modal-header { 
+    display: flex !important; 
+    justify-content: space-between !important; 
+    align-items: center !important; 
+    margin-bottom: 16px !important; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding-bottom: 12px !important;
+  }
+
+  .tvrdja-modal-header h3 { 
+    font-family: 'Neue Haas Display', var(--font-display, sans-serif) !important;
+    color: #F6F6F6 !important; 
+    font-size: 18px !important; 
+    font-weight: 700 !important; 
+    letter-spacing: 0.2px !important;
+    margin: 0 !important;
+  }
+
+  .tvrdja-modal-close { 
+    background: none !important; 
+    border: none !important; 
+    color: rgba(246, 246, 246, 0.5) !important; 
+    font-size: 26px !important; 
+    cursor: pointer !important; 
+    line-height: 1 !important;
+    transition: color 0.2s ease !important;
+  }
+
+  .tvrdja-modal-close:hover { 
+    color: #CC3366 !important; 
+  }
+
+  .tvrdja-modal-desc { 
+    font-family: 'General Sans', var(--font-sans, sans-serif) !important;
+    font-weight: 500 !important;
+    font-size: 13px !important; 
+    color: rgba(246, 246, 240, 0.7) !important; 
+    line-height: 1.5 !important; 
+    margin-bottom: 20px !important; 
+  }
+
+  .tvrdja-switcher-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 16px 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    gap: 20px !important;
+  }
+
+  .tvrdja-switcher-info h4 { 
+    font-family: 'Neue Haas Display', var(--font-display, sans-serif) !important;
+    color: #F6F6F6 !important; 
+    font-size: 14px !important; 
+    font-weight: 700 !important; 
+    margin-bottom: 4px !important; 
+  }
+
+  .tvrdja-switcher-info p { 
+    font-family: 'General Sans', var(--font-sans, sans-serif) !important;
+    font-weight: 500 !important;
+    color: rgba(246, 246, 240, 0.5) !important; 
+    font-size: 12px !important; 
+    line-height: 1.4 !important; 
+    margin: 0 !important;
+  }
+
+  /* Switcher Toggle */
+  .tvrdja-switch { 
+    position: relative !important; 
+    display: inline-block !important; 
+    width: 44px !important; 
+    height: 22px !important; 
+    flex-shrink: 0 !important; 
+  }
+
+  .tvrdja-switch input { 
+    opacity: 0 !important; 
+    width: 0 !important; 
+    height: 0 !important; 
+  }
+
+  .tvrdja-slider { 
+    position: absolute !important; 
+    cursor: pointer !important; 
+    top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; 
+    background-color: rgba(255, 255, 255, 0.15) !important; 
+    transition: .3s ease !important; 
+    border-radius: 22px !important; 
+  }
+
+  .tvrdja-slider:before { 
+    position: absolute !important; 
+    content: "" !important; 
+    height: 16px !important; 
+    width: 16px !important; 
+    left: 3px !important; 
+    bottom: 3px !important; 
+    background-color: #F6F6F6 !important; 
+    transition: .3s ease !important; 
+    border-radius: 50% !important; 
+  }
+
+  input:checked + .tvrdja-slider { 
+    background-color: #CC3366 !important; 
+  }
+
+  input:checked + .tvrdja-slider:before { 
+    transform: translateX(22px) !important; 
+    background-color: #FFFFFF !important; 
+  }
+
+  .checked-disabled .tvrdja-slider { 
+    background-color: rgba(204, 51, 102, 0.35) !important; 
+    cursor: not-allowed !important; 
+  }
+
+  .checked-disabled .tvrdja-slider:before { 
+    transform: translateX(22px) !important; 
+    background-color: rgba(255, 255, 255, 0.7) !important; 
+  }
+
+  .tvrdja-modal-footer { 
+    margin-top: 24px !important; 
+  }
+
+  @media (max-width: 768px) {
+    .tvrdja-cookie-container {
+      bottom: 15px !important;
+      right: 15px !important;
+      width: calc(100% - 30px) !important;
+      padding: 18px !important;
+    }
+
+    .tvrdja-cookie-text {
+      font-size: 12px !important;
+    }
+
+    .tvrdja-btn-primary, .tvrdja-btn-secondary {
+      padding: 10px 4px !important;
+      font-size: 10px !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function() {
+    const banner = document.getElementById('tvrdja-cookie-banner');
+    const modal = document.getElementById('tvrdja-cookie-modal');
+    const btnAcceptAll = document.getElementById('tvrdja-cookie-accept-all');
+    const btnNecessary = document.getElementById('tvrdja-cookie-necessary');
+    const btnSettings = document.getElementById('tvrdja-cookie-settings');
+    const btnCloseModal = document.getElementById('tvrdja-close-modal');
+    const btnSavePrefs = document.getElementById('tvrdja-save-preferences');
+    
+    const chkAnalytics = document.getElementById('cookie-analytics');
+    const chkMarketing = document.getElementById('cookie-marketing');
+
+    function applyConsent(consent) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          'analytics_storage': consent.analytics ? 'granted' : 'denied',
+          'ad_storage': consent.marketing ? 'granted' : 'denied'
+        });
+      }
+    }
+
+    const savedConsent = localStorage.getItem('tvrdja_cookie_consent');
+
+    if (!savedConsent) {
+      setTimeout(() => {
+        if (banner) banner.classList.add('is-visible');
+      }, 3000); // 3s odgoda
+    } else {
+      try {
+        const parsed = JSON.parse(savedConsent);
+        if (chkAnalytics) chkAnalytics.checked = !!parsed.analytics;
+        if (chkMarketing) chkMarketing.checked = !!parsed.marketing;
+        applyConsent(parsed);
+      } catch (e) {}
+    }
+
+    if (btnAcceptAll) {
+      btnAcceptAll.addEventListener('click', () => {
+        const consentData = { essential: true, analytics: true, marketing: true };
+        localStorage.setItem('tvrdja_cookie_consent', JSON.stringify(consentData));
+        applyConsent(consentData);
+        if (banner) banner.classList.remove('is-visible');
+      });
+    }
+
+    if (btnNecessary) {
+      btnNecessary.addEventListener('click', () => {
+        const consentData = { essential: true, analytics: false, marketing: false };
+        localStorage.setItem('tvrdja_cookie_consent', JSON.stringify(consentData));
+        applyConsent(consentData);
+        if (banner) banner.classList.remove('is-visible');
+      });
+    }
+
+    if (btnSettings) {
+      btnSettings.addEventListener('click', () => {
+        if (modal) modal.classList.add('is-open');
+      });
+    }
+
+    if (btnCloseModal) {
+      btnCloseModal.addEventListener('click', () => {
+        if (modal) modal.classList.remove('is-open');
+      });
+    }
+
+    if (btnSavePrefs) {
+      btnSavePrefs.addEventListener('click', () => {
+        const consentData = {
+          essential: true,
+          analytics: chkAnalytics ? chkAnalytics.checked : false,
+          marketing: chkMarketing ? chkMarketing.checked : false
+        };
+        localStorage.setItem('tvrdja_cookie_consent', JSON.stringify(consentData));
+        applyConsent(consentData);
+        if (modal) modal.classList.remove('is-open');
+        if (banner) banner.classList.remove('is-visible');
+      });
+    }
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('is-open');
+      });
+    }
+  })();
+</script>

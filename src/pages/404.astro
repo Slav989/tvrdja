@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+
+// SEO Postavke
+const siteUrl = Astro.site ? Astro.site.href : 'https://tvrdja.com';
+const pageTitle = "404 — Page Not Found | Tvrđa";
+const pageDescription = "The page you are looking for does not exist.";
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- PRIMARY SEO -->
+    <title>{pageTitle}</title>
+    <meta name="title" content={pageTitle} />
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+  </head>
+  <body class="bg-white text-[#1A1616] antialiased min-h-screen flex items-center justify-center p-4 selection:bg-[#CC3366] selection:text-white">
+    
+    <main class="text-center max-w-md mx-auto flex flex-col items-center">
+      
+      <!-- 404 VELIKI NASLOV -->
+      <h1 class="font-display font-bold text-7xl sm:text-8xl md:text-9xl tracking-tight text-[#1A1616] mb-4">
+        404
+      </h1>
+
+      <!-- TEKST -->
+      <p class="font-sans font-medium text-base sm:text-lg text-[#1A1616]/80 mb-8 leading-relaxed">
+        This page doesn't exist. Return to homepage.
+      </p>
+
+      <!-- MALENI HOMEPAGE GUMB -->
+      <a 
+        href="/" 
+        class="bg-[#1A1616] text-white px-4 py-2 text-xs font-display font-bold uppercase tracking-wider rounded-none hover:bg-[#CC3366] transition-colors inline-block cursor-pointer"
+      >
+        Homepage
+      </a>
+
+    </main>
+
+  </body>
+</html>

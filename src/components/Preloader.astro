@@ -1,0 +1,72 @@
+---
+---
+
+<div 
+  id="preloader" 
+  class="fixed inset-0 z-[99999] bg-white flex flex-col justify-end p-6 md:p-12 transition-all duration-500 ease-in-out pointer-events-auto"
+>
+  <!-- Donji dio: Brojač u donjem lijevom kutu -->
+  <div class="flex justify-start items-end w-full select-none mb-4 md:mb-6">
+    <div class="font-display font-bold text-6xl md:text-9xl tracking-tighter text-[#1A1616] tabular-nums">
+      <span id="preloader-counter">0</span><span class="text-3xl md:text-6xl ml-1 font-normal">%</span>
+    </div>
+  </div>
+
+  <!-- Minimalistička crta na dnu koja se puni -->
+  <div class="w-full h-[2px] bg-[#1A1616]/10 overflow-hidden">
+    <div 
+      id="preloader-line" 
+      class="h-full bg-[#1A1616] w-0 transition-all duration-100 ease-out"
+    ></div>
+  </div>
+</div>
+
+<script is:inline>
+  (function() {
+    let current = 0;
+    const target = 100;
+
+    function updateCounter() {
+      const counterEl = document.getElementById('preloader-counter');
+      const lineEl = document.getElementById('preloader-line');
+      const preloader = document.getElementById('preloader');
+
+      if (!counterEl || !preloader) return;
+
+      if (current < target) {
+        const diff = target - current;
+        const step = Math.max(2, Math.floor(diff * 0.08));
+        current += step;
+
+        if (current > 100) current = 100;
+
+        counterEl.textContent = current;
+        if (lineEl) {
+          lineEl.style.width = current + '%';
+        }
+
+        setTimeout(() => {
+          requestAnimationFrame(updateCounter);
+        }, 18);
+      } else {
+        counterEl.textContent = '100';
+        if (lineEl) lineEl.style.width = '100%';
+
+        setTimeout(() => {
+          preloader.style.opacity = '0';
+          preloader.style.transform = 'translateY(-20px)';
+          preloader.style.pointerEvents = 'none';
+
+          // Pokreni unblur animaciju na cijeloj stranici
+          document.body.classList.add('loaded');
+
+          setTimeout(() => {
+            preloader.remove();
+          }, 500);
+        }, 200);
+      }
+    }
+
+    requestAnimationFrame(updateCounter);
+  })();
+</script>

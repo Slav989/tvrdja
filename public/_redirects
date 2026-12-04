@@ -1,0 +1,20 @@
+# 1. Stare WordPress kategorije (/category/kategorija -> /kategorija)
+/category/political-theory/*   /political-theory   301
+/category/visual-arts/*        /visual-arts        301
+/category/interviews/*         /interviews         301
+/category/novel/*              /novel              301
+/category/archeology/*         /articles           301
+/category/*                    /articles           301
+
+# 2. Svi stari tagovi (/tag/... -> /articles)
+/tag/*                         /articles           301
+
+# 3. Stara arhiva (/archives/ -> /articles)
+/archives                      /articles           301
+/archives/*                    /articles           301
+
+# 4. Stari WordPress sitemap na novi Astro sitemap
+/sitemap_index.xml             /sitemap-index.xml  301
+
+# 5. Automatsko uklanjanje trajne kose crte na dnu ako zatreba
+# Napomena: Netlify automatski spaja /clanak/ i /clanak za istu strukturu

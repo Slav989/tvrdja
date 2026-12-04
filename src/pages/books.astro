@@ -1,0 +1,252 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+import { sanityClient } from '../utils/sanity';
+
+// Importi slika knjiga za fallback
+import imgTheorizing from '../assets/theorizing-images.webp';
+import imgNeoliberalism from '../assets/neoliberalism-oligarchy-and-politics-of-the-event.webp';
+import imgWhiteHoles from '../assets/white-holes-and-the-visualization-of-the-body.webp';
+import imgAesthetics from '../assets/Aesthetics-and-the-iconoclasm-of-Contemporary-Art.webp';
+import imgPalgrave from '../assets/The-Palgrave-Handbook-of-Image-Studies.webp';
+import imgMitchell from '../assets/wjt-mitchell.webp';
+import imgIconology from '../assets/iconology-of-abstraction-kresimir-purgar.webp';
+import imgTechnosphere from '../assets/technosphere2.webp';
+import imgArtTechnosphere from '../assets/9781527584846.webp';
+import imgFashion from '../assets/fashion.webp';
+
+// SEO Postavke
+const siteUrl = Astro.site ? Astro.site.href : 'https://tvrdja.com';
+const pageTitle = "Books & Editions — Tvrđa";
+const pageDescription = "Monographs, handbooks, and theoretical editions published in collaboration with international academic publishers.";
+const pageOgImage = new URL('/tvrdja-OG.jpg', siteUrl).href;
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+
+// Fallback knjige
+const fallbackBooks = [
+  {
+    title: "Theorizing Images",
+    description: "This book uncovers an underlying dispute over the role images play in contemporary society and, consequently, over their values and purposes. Two decades after the concepts of the pictorial and the iconic turn changed our vernacular involvement with regard to images, it has become clear that it was not only a newly discovered social, political or sexual construction of the visual field that brought turbulence into disciplinary knowledge, but that images have their own “pictorial logic” with powers exceeding those that are purely iconic or visually discernible.",
+    image: imgTheorizing.src,
+    link: "https://www.cambridgescholars.com/product/978-1-4438-8800-4"
+  },
+  {
+    title: "Neoliberalism, Oligarchy and Politics of the Event: At the Edge of Chaos",
+    description: "Based on insight into Foucault’s lectures on biopolitics, which consider the notion of neoliberalism for all future relationships between individuals and society, and the state and the economy, this book shows that the oligarchic model of politics and culture management today is a result of the rise and fall of mass political movements.",
+    image: imgNeoliberalism.src,
+    link: "https://www.cambridgescholars.com/product/978-1-5275-4478-9"
+  },
+  {
+    title: "White Holes and the Visualization of the Body",
+    description: "This book builds on the works of Artaud and Deleuze, setting forth a different way of thinking on the body through the use of a whole new set of conceptual tools. Paić argues that the human body has become obsolete in relation to the development of cybernetics and artificial intelligence, proposing that it can be understood neither as a bare thing nor a machine, but instead as an event.",
+    image: imgWhiteHoles.src,
+    link: "https://link.springer.com/book/10.1007/978-3-030-14467-8"
+  },
+  {
+    title: "Aesthetics and the Iconoclasm of Contemporary Art",
+    description: "The main themes and aims of this book are understanding aesthetics, contemporary art and the end of the avant-garde not from the traditional viewpoint of the metaphysics of the beautiful and the sublime but rather thru close connection to the techno-genesis of virtual worlds.",
+    image: imgAesthetics.src,
+    link: "https://link.springer.com/book/10.1007/978-3-030-75305-4"
+  },
+  {
+    title: "The Palgrave Handbook of Image Studies",
+    description: "This handbook brings together the most current and hotly debated topics in studies about images today. In the first part, the book gives readers an historical overview and basic diacronical explanation of the term image, including the ways it has been used in different periods throughout history.",
+    image: imgPalgrave.src,
+    link: "https://link.springer.com/book/10.1007/978-3-030-71830-5"
+  },
+  {
+    title: "W.J.T. Mitchell's Image Theory - Living Pictures",
+    description: "W.J.T. Mitchell – one of the founders of visual studies – has been at the forefront of many disciplines such as iconology, art history and media studies. His concept of the pictorial turn is known worldwide for having set new philosophical paradigms in dealing with our vernacular visual world.",
+    image: imgMitchell.src,
+    link: "https://www.routledge.com/WJT-Mitchells-Image-Theory-Living-Pictures/Purgar/p/book/9780367876562"
+  },
+  {
+    title: "The Iconology of Abstraction: Non-figurative Images and the Modern World",
+    description: "This book uncovers how we make meaning of abstraction, both historically and in present times, and examines abstract images as a visual language. The contributors demonstrate that abstraction is not primarily an artistic phenomenon, but rather arises from human beings’ desire to imagine, understand and communicate complex concepts.",
+    image: imgIconology.src,
+    link: "https://www.routledge.com/The-Iconology-of-Abstraction-Non-figurative-Images-and-the-Modern-World/Purgar/p/book/9780367206048"
+  },
+  {
+    title: "The Technosphere as a New Aesthetic",
+    description: "This edited collection, dedicated to the issue of Homo Kybernetes, sheds light on the genesis and development of opinions about the technosphere as an aesthetic problem par excellence from different points of view.",
+    image: imgTechnosphere.src,
+    link: "https://www.cambridgescholars.com/product/978-1-5275-8506-5"
+  },
+  {
+    title: "Art and the Technosphere: The Platforms of Strings",
+    description: "In the analysis of the relationship between aesthetics and contemporary art, this book investigates hermeneutics, phenomenology and semiotics when it comes to the notion of the image and its new status concerning avant-garde art.",
+    image: imgArtTechnosphere.src,
+    link: "https://www.cambridgescholars.com/product/978-1-5275-8484-6"
+  },
+  {
+    title: "Fashion Theory and the Visual Semiotics of the Body",
+    description: "Instead of the logic of representation of fashion in the light of modern society and postmodern culture, this book argues that contemporary fashion should be regarded as a performative-conceptual turn in the very core of body iconograms.",
+    image: imgFashion.src,
+    link: "https://www.cambridgescholars.com/product/978-1-5275-8582-9"
+  }
+];
+
+let sanityBooks: any[] = [];
+try {
+  sanityBooks = await sanityClient.fetch(`
+    *[_type == "book" && !(_id in path("drafts.**"))] {
+      title,
+      description,
+      link,
+      order,
+      publishedAt,
+      "image": coverImage.asset->url
+    }
+  `);
+} catch (e) {
+  console.error("Sanity fetch error on books page:", e);
+}
+
+const rawBooks = sanityBooks.length > 0 ? sanityBooks : fallbackBooks;
+
+// Automatsko inteligentno sortiranje po ručnom orderu ili po godini
+const books = [...rawBooks].sort((a, b) => {
+  if (a.order && b.order) return a.order - b.order;
+  if (a.order) return -1;
+  if (b.order) return 1;
+
+  const yearA = parseInt(a.title?.match(/\d{4}/)?.[0] || '0', 10);
+  const yearB = parseInt(b.title?.match(/\d{4}/)?.[0] || '0', 10);
+
+  if (yearA !== yearB) {
+    return yearB - yearA;
+  }
+
+  return 0;
+});
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <Analytics />
+    
+    <!-- PRIMARY SEO -->
+    <title>{pageTitle}</title>
+    <meta name="title" content={pageTitle} />
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- OPEN GRAPH / FACEBOOK -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={pageOgImage} />
+
+    <!-- TWITTER -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta property="twitter:title" content={pageTitle} />
+    <meta property="twitter:description" content={pageDescription} />
+    <meta property="twitter:image" content={pageOgImage} />
+  </head>
+  <body class="bg-[#F6F6F6] text-[#1A1616] antialiased min-h-screen flex flex-col selection:bg-[#CC3366] selection:text-white">
+    
+    <Navbar />
+
+    <main class="flex-1 w-full">
+      
+      <!-- HEADER ZAGLAVLJE -->
+      <header class="w-[85%] xl:w-full pt-12 md:pt-20 pb-10 px-4 md:px-8 max-w-[1280px] mx-auto text-center reveal-unblur reveal-delay-1">
+        <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight uppercase text-[#1A1616] mb-4">
+          Books
+        </h1>
+        <p class="font-sans font-medium text-sm md:text-base text-[#1A1616] max-w-xl mx-auto leading-relaxed">
+          Monographs, handbooks, and theoretical editions published in collaboration with international academic publishers.
+        </p>
+      </header>
+
+      <!-- LINIJA 100% ŠIRINE EKRANA -->
+      <div class="w-full border-t border-[#1A1616]/20 reveal-unblur reveal-delay-2"></div>
+
+      <!-- CATALOG GRID -->
+      <section class="w-[85%] xl:w-full px-4 md:px-8 max-w-[1280px] mx-auto pt-10 mb-20 md:mb-32 reveal-unblur reveal-delay-2">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-x-12 2xl:gap-x-16 gap-y-12 md:gap-y-16">
+          {books.map((book) => {
+            const imageUrl = typeof book.image === 'string' ? book.image : book.image?.src;
+            return (
+              <article class="flex flex-col sm:flex-row gap-6 md:gap-8 items-center min-w-0 py-4 border-b border-[#1A1616]/10 xl:border-b-0">
+                
+                <!-- KORICE SLIKE -->
+                <div class="w-full sm:w-56 md:w-64 xl:w-56 2xl:w-64 shrink-0 aspect-[1/1.4] bg-[#1A1616]/10 border border-[#1A1616]/15 overflow-hidden shadow-sm min-w-0">
+                  {imageUrl ? (
+                    <img 
+                      src={imageUrl} 
+                      alt={book.title} 
+                      class="w-full h-full object-cover block"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class="w-full h-full flex items-center justify-center bg-[#1A1616]/5">
+                      <span class="text-xs font-sans text-[#1A1616]/40 uppercase">Bez slike</span>
+                    </div>
+                  )}
+                </div>
+
+                <!-- TEKST O KNJIZI -->
+                <div class="flex-1 min-w-0 flex flex-col justify-center items-start text-left self-center">
+                  <h2 class="font-display font-bold text-xl lg:text-2xl text-[#1A1616] tracking-tight leading-[0.95] mb-1.5">
+                    {book.title}
+                  </h2>
+                  <p class="font-sans font-normal text-xs sm:text-sm text-[#1A1616] leading-relaxed mb-4">
+                    {book.description}
+                  </p>
+                  
+                  {book.link && (
+                    <a 
+                      href={book.link} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      class="bg-[#1A1616] text-white px-2.5 py-1 text-[11px] font-display font-bold uppercase tracking-wider rounded-none hover:bg-[#CC3366] transition-colors inline-block cursor-pointer"
+                    >
+                      READ MORE
+                    </a>
+                  )}
+                </div>
+
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+
+    <script>
+      import Lenis from 'lenis';
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('loaded');
+        });
+      } else {
+        document.body.classList.add('loaded');
+      }
+
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        touchMultiplier: 2,
+      });
+
+      function raf(time: number) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    </script>
+
+  </body>
+</html>
