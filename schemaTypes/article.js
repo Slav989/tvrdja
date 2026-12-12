@@ -2,6 +2,29 @@ export default {
   name: 'article',
   title: 'Članak',
   type: 'document',
+  orderings: [
+    {
+      title: 'Datum objave (najnovije prvo)',
+      name: 'publishedAtDesc',
+      by: [
+        { field: 'publishedAt', direction: 'desc' },
+        { field: '_createdAt', direction: 'desc' }
+      ]
+    },
+    {
+      title: 'Datum objave (najstarije prvo)',
+      name: 'publishedAtAsc',
+      by: [
+        { field: 'publishedAt', direction: 'asc' },
+        { field: '_createdAt', direction: 'asc' }
+      ]
+    },
+    {
+      title: 'Naslov (A–Z)',
+      name: 'titleAsc',
+      by: [{ field: 'title', direction: 'asc' }]
+    }
+  ],
   fields: [
     {
       name: 'title',
@@ -18,8 +41,8 @@ export default {
       name: 'slug',
       title: 'Slug (URL)',
       type: 'slug',
-      options: { 
-        source: 'title', 
+      options: {
+        source: 'title',
         maxLength: 96,
         slugify: input => input
           .toLowerCase()
@@ -69,7 +92,30 @@ export default {
       title: 'Sadržaj teksta',
       type: 'array',
       of: [
-        { type: 'block' },
+        {
+          type: 'block',
+          marks: {
+            annotations: [
+              {
+                name: 'link',
+                type: 'object',
+                title: 'Link / Fusnota (#_ftn1)',
+                fields: [
+                  {
+                    name: 'href',
+                    type: 'url',
+                    title: 'URL ili sidro (npr. https://... ili #_ftn1)',
+                    validation: Rule =>
+                      Rule.uri({
+                        allowRelative: true,
+                        scheme: ['http', 'https', 'mailto', 'tel']
+                      })
+                  }
+                ]
+              }
+            ]
+          }
+        },
         {
           type: 'image',
           options: { hotspot: true },
@@ -80,7 +126,7 @@ export default {
               name: 'width',
               title: 'Širina slike na desktopu (%)',
               type: 'number',
-              description: 'Širina na računarima (10 do 100, npr. 50 za polovicu, 100 za punu širinu)',
+              description: 'Width on desktop screens (10 to 100)',
               initialValue: 100,
               validation: Rule => Rule.min(10).max(100)
             },
@@ -88,7 +134,7 @@ export default {
               name: 'mobileWidth',
               title: 'Širina slike na mobitelu (%)',
               type: 'number',
-              description: 'Širina na mobilnim ekranima ispod 768px (npr. 100 ili 80)',
+              description: 'Width on mobile screens below 768px',
               initialValue: 100,
               validation: Rule => Rule.min(10).max(100)
             },
@@ -96,7 +142,7 @@ export default {
               name: 'height',
               title: 'Visina slike (u pikselima - px)',
               type: 'number',
-              description: 'Opcionalna fiksna visina u px (npr. 300, 450, 600). Ako ostaviš prazno, visina se računa automatski.',
+              description: 'Optional fixed height in px',
               validation: Rule => Rule.min(50).max(1500)
             },
             {
@@ -123,7 +169,6 @@ export default {
               name: 'url',
               title: 'Video URL (YouTube, Vimeo, Embed link)',
               type: 'url',
-              description: 'Unesi link videa (npr. YouTube, Vimeo ili direktni embed URL)',
               validation: Rule => Rule.required()
             },
             {
@@ -135,7 +180,6 @@ export default {
               name: 'width',
               title: 'Širina videa (%)',
               type: 'number',
-              description: 'Upiši širinu od 10 do 100 (npr. 100 za punu širinu)',
               initialValue: 100,
               validation: Rule => Rule.min(10).max(100)
             }
@@ -163,7 +207,6 @@ export default {
               name: 'height',
               title: 'Visina razmaka (u pikselima - px)',
               type: 'number',
-              description: 'Upiši željeni razmak u px (npr. 40, 80, 120, 150)',
               initialValue: 60,
               validation: Rule => Rule.min(10).max(300)
             }
@@ -187,25 +230,24 @@ export default {
         }
       ]
     },
-    // SEO POLJA
     {
       name: 'seoTitle',
       title: 'SEO Naslov (Opcionalno)',
       type: 'string',
-      description: 'Ostavi prazno ako želiš da se koristi glavni naslov članka.'
+      description: 'Leave blank to use the main article title.'
     },
     {
       name: 'seoDescription',
       title: 'SEO Opis (Meta Description)',
       type: 'text',
       rows: 3,
-      description: 'Preporučeno do 155 znakova za Google rezultate pretrage.'
+      description: 'Recommended up to 155 characters for search engines.'
     },
     {
       name: 'seoImage',
       title: 'SEO / Social Share Slika',
       type: 'image',
-      description: 'Slika koja se prikazuje pri dijeljenju na društvenim mrežama.'
+      description: 'Image displayed when sharing on social media.'
     }
   ],
   preview: {
@@ -213,13 +255,17 @@ export default {
       title: 'title',
       author: 'author.name',
       category: 'category.title',
+      publishedAt: 'publishedAt',
       media: 'mainImage'
     },
     prepare(selection) {
-      const { title, author, category, media } = selection;
+      const { title, author, category, publishedAt, media } = selection;
+      const dateLabel = publishedAt
+        ? new Date(publishedAt).toLocaleDateString('hr-HR')
+        : 'Bez datuma';
       return {
         title: title,
-        subtitle: `${author || 'Nepoznat autor'} | ${category || 'Bez kategorije'}`,
+        subtitle: `${author || 'Nepoznat autor'} | ${category || 'Bez kategorije'} | ${dateLabel}`,
         media: media
       };
     }
