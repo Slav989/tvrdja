@@ -11,11 +11,11 @@ export const sanityClient = {
       searchParams.set(`$${key}`, JSON.stringify(value));
     }
 
-    const url = `https://${SANITY_PROJECT_ID}.apicdn.sanity.io/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?${searchParams.toString()}`;
+    const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?${searchParams.toString()}`;
 
     const response = await fetch(url);
     if (!response.ok) {
-      throw new Error(`Sanity CDN fetch failed (${response.status}): ${response.statusText}`);
+      throw new Error(`Sanity API fetch failed (${response.status}): ${response.statusText}`);
     }
 
     const data = await response.json();
